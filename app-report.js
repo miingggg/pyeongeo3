@@ -518,6 +518,9 @@ function evaluateReportQuality(reportText, missingUnitNames) {
   if (["\"", "'"].some(q => txt.includes(q))) {
     warnings.push("따옴표 포함");
   }
+  if (txt.includes("·")) {
+    warnings.push("가운뎃점(·) 포함");
+  }
   if (typeof FORBIDDEN_WORDS !== "undefined") {
     const hit = FORBIDDEN_WORDS.find(fw => txt.includes(fw));
     if (hit) {
@@ -1043,7 +1046,7 @@ function buildStudentSentence(units, studentNo, gradesObj, variantOffset) {
     const bank = units[item.tabUnitIdx].phrases[String(item.grade)] || [];
     if (bank.length === 0) return "";
     const idx = ((studentNo - 1) + offset) % bank.length;
-    let single = String(bank[idx] || "").trim();
+    let single = String(bank[idx] || "").replace(/·/g, "").trim();
     const m = single.match(/^(.+?(?:함|임))\.(?:\s+.+)?$/);
     if (m) {
       single = m[1] + ".";
